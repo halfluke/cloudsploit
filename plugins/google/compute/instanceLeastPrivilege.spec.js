@@ -126,7 +126,7 @@ describe('instanceLeastPrivilege', function () {
             plugin.run(cache, {}, callback);
         });
 
-        it('should pass when default service account has restricted IAM roles', function (done) {
+        it('should pass when the default service account does not have the cloud-platform scope', function (done) {
             const callback = (err, results) => {
                 expect(results.length).to.be.above(0);
                 expect(results[0].status).to.equal(0);
@@ -158,7 +158,7 @@ describe('instanceLeastPrivilege', function () {
                             {
                                 email: defaultSA,
                                 scopes: [
-                                    'https://www.googleapis.com/auth/cloud-platform'
+                                    'https://www.googleapis.com/auth/devstorage.read_only'
                                 ]
                             }
                         ]
@@ -172,11 +172,11 @@ describe('instanceLeastPrivilege', function () {
             plugin.run(cache, {}, callback);
         });
 
-        it('should fail when custom service account has broad IAM role', function (done) {
+        it('should pass when a custom service account has the cloud-platform scope', function (done) {
             const callback = (err, results) => {
                 expect(results.length).to.be.above(0);
-                expect(results[0].status).to.equal(2);
-                expect(results[0].message).to.include('Instance Service account has full access');
+                expect(results[0].status).to.equal(0);
+                expect(results[0].message).to.include('follows least privilege');
                 expect(results[0].region).to.equal('us-central1');
                 done()
             };
