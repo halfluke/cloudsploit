@@ -167,10 +167,6 @@ module.exports = {
                 } catch (e) {
                     return callback(`Error parsing error response from Azure API: ${e}`);
                 }
-                if (error && error.code === 'ECONNRESET') {
-                    console.log('[ERROR] Unhandled error from Azure API: Error: ECONNRESET');
-                    return callback('Unknown error occurred while calling the Azure API: ECONNRESET');
-                }
 
                 if (typeof body == 'string') {
                     // Need to double parse it

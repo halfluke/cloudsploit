@@ -63,11 +63,11 @@ module.exports = {
                     let found = false;
                     let found_default_sa;
                     if (instance.serviceAccounts && instance.serviceAccounts.length) {
-                      found_default_sa = instance.serviceAccounts.find(account => account.email == defaultServiceAccount)
+                        found_default_sa = instance.serviceAccounts.find(account => account.email == defaultServiceAccount);
                         if (found_default_sa) {
-                        found = instance.serviceAccounts.find(serviceAccount => serviceAccount.scopes &&
-                            serviceAccount.scopes.indexOf('https://www.googleapis.com/auth/cloud-platform') > -1);
-                            }
+                            found = instance.serviceAccounts.find(serviceAccount => serviceAccount.scopes &&
+                                serviceAccount.scopes.indexOf('https://www.googleapis.com/auth/cloud-platform') > -1);
+                        }
                     }
 
                     let resource = helpers.createResourceName('instances', instance.name, project, 'zone', zone);

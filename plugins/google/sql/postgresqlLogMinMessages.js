@@ -19,7 +19,7 @@ module.exports = {
             default: 'warning'
         }
     },
-   compliance: {
+    compliance: {
         cis1: '6.2.6 Ensure That the Log_min_messages Database Flag for Cloud SQL PostgreSQL Instance Is Set to at least Warning'
     },
     realtime_triggers:['cloudsql.instances.delete','cloudsql.instances.create','cloudsql.instances.update'],
